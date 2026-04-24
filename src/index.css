@@ -1,0 +1,217 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+body {
+    background-color: #0a0a0a;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden; /* Esconde as sobras do chão 3D */
+    font-family: 'Courier New', Courier, monospace;
+    transition: transform 1.5s ease-in-out, filter 0.5s; /* Prepara o body para virar com o D4C */
+}
+
+/* --- O CHÃO CYBERPUNK À PROVA DE FALHAS --- */
+.chao {
+    position: absolute;
+    /* Começa a desenhar o chão logo abaixo do centro da tela */
+    top: 60%; 
+    left: -50vw; /* Deixa bem largo pra não ver as bordas */
+    width: 200vw;
+    height: 100vh; 
+    
+    background-color: rgba(20, 0, 40, 0.5); 
+    
+    background-image: 
+        linear-gradient(rgba(147, 51, 234, 1) 3px, transparent 3px),
+        linear-gradient(90deg, rgba(147, 51, 234, 1) 3px, transparent 3px);
+    background-size: 60px 60px;
+    
+    /* A perspectiva agora "dobra" a partir do topo do elemento (Horizonte) */
+    transform: perspective(400px) rotateX(60deg);
+    transform-origin: top center;
+    z-index: 1;
+    
+    /* Um truquezinho seguro pra escurecer o fundo lá longe sem quebrar o navegador */
+    box-shadow: inset 0px 100px 100px -50px #0a0a0a;
+}
+
+/* --- CONTAINER DO RELÓGIO --- */
+.clock-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    text-align: center;
+    color: #4000d4; /* Roxo */
+    text-shadow: 0 0 10px #4000d4;
+    position: relative;
+    z-index: 10; /* Mantém o relógio na frente do chão */
+}
+
+#clock {
+    font-size: 8rem;
+    font-weight: bold;
+}
+
+#date {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    opacity: 0.7;
+}
+
+/* =========================================
+   EFEITOS VISUAIS DOS STANDS
+   ========================================= */
+
+/* 1. DIO (The World) */
+.stand-active {
+    filter: invert(1) hue-rotate(180deg) !important;
+    transition: filter 0.3s ease;
+}
+
+/* 2. PUCCI (Made in Heaven - Shake Effect) */
+.speed-up {
+    animation: shake 0.1s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px); }
+    50% { transform: translate(-1px, -1px); }
+    100% { transform: translate(1px, -1px); }
+}
+
+/* 3. DIAVOLO (King Crimson - Previsão do Futuro) */
+.epitaph-future {
+    position: absolute;
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%) scale(1); 
+    color: #ff0000;
+    opacity: 0.5;
+    filter: blur(0.5px);
+    z-index: 3; 
+    text-shadow: 0 0 20px #ff0000;
+    white-space: nowrap; 
+    font-size: 8rem;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* 4. DIAVOLO (King Crimson - Tempo Apagado / Glitch) */
+.time-erased {
+    animation: glitchCut 0.2s infinite;
+    background-color: #300000 !important; 
+}
+
+
+
+/* --- PRESENÇA DO D4C (FANTASMA DIMENSIONAL FULLSCREEN) --- */
+.d4c-ghost {
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* Ocupa a tela inteira, ignorando o tamanho original pequeno */
+    width: 100vw;
+    height: 100vh;
+    /* Estica a imagem para preencher tudo, criando um visual pixelado/glitch */
+    object-fit: cover; 
+    
+    z-index: 0; /* Fica no fundo, atrás do relógio */
+    pointer-events: none;
+    
+    /* Deixa meio transparente e estoca o brilho branco violento */
+    opacity: 0.3;
+    filter: drop-shadow(0 0 20px #ffffff) brightness(150%) grayscale(50%);
+    
+    /* A animação de glitch rápida */
+    animation: standFlicker 5s infinite linear alternate-reverse;
+}
+
+/* O Glitch Branco do Stand */
+@keyframes standFlicker {
+    0% { opacity: 0.1; filter: drop-shadow(0 0 10px #ffffff) brightness(100%); transform: scale(1); }
+    50% { opacity: 0.4; filter: drop-shadow(0 0 40px #ffffff) brightness(300%); transform: scale(1.02); }
+    100% { opacity: 0.2; filter: drop-shadow(0 0 20px #ffffff) brightness(200%); transform: scale(0.98); }
+}
+/* Animação suave de piscar */
+@keyframes deadClockFlicker {
+    0%, 100% { opacity: 1; }
+    10%, 12% { opacity: 0.8; }
+    90%, 92% { opacity: 0.9; }
+}
+
+@keyframes glitchCut {
+    0% { transform: translate(5px, -5px); filter: invert(1); }
+    50% { transform: translate(-5px, 5px); filter: hue-rotate(90deg); }
+    100% { transform: translate(5px, 5px); filter: invert(0); }
+}
+
+/* ========================================== */
+/* WONDER OF U (CALAMIDADE) */
+/* ========================================== */
+
+.calamidade-mode {
+    filter: hue-rotate(180deg) sepia(0.6) contrast(1.2) saturate(1.5) !important;
+}
+
+.wou-fantasma {
+    position: fixed;
+    bottom: -40px; /* Levantou um pouco (antes era -100px) */
+    right: -30px;  /* Veio um pouco mais pra esquerda (antes era -100px) */
+    width: 250px;  
+    opacity: 0.8;
+    z-index: 999; 
+    cursor: pointer; 
+}
+
+/* A Estática usando o seu GIF */
+.estatica-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* Coloque o nome do seu arquivo GIF aqui */
+    background-image: url('../src/vfx/estatica.gif'); 
+    background-size: cover; 
+    opacity: 0; /* Começa invisível */
+    pointer-events: none; /* O clique passa direto por ela */
+    z-index: 998; /* ABAIXO DO WOU (999) */
+    mix-blend-mode: screen; /* Deixa o ruído misturar com as cores de baixo */
+}
+
+.video-calamidade-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: black;
+    z-index: 2000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-calamidade-container video {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover; 
+}
+
+/* Tela da Morte (Page Not Found) */
+.page-not-found {
+    background-color: #000;
+    color: #ff0000;
+    font-family: 'Courier New', Courier, monospace;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Começa invisível para o Fade In funcionar */
+    opacity: 0; 
+}
+.page-not-found h1 { font-size: 8rem; margin: 0; text-shadow: 0 0 20px #ff0000; }
+.page-not-found p { font-size: 2rem; color: #fff; margin-top: 10px; }
